@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Accueil - OAuth2 TP</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 80px auto; text-align: center; }
+        .btn { display: inline-block; padding: 12px 24px; margin: 10px;
+               background-color: #4285F4; color: white; text-decoration: none;
+               border-radius: 6px; font-size: 16px; }
+        .btn:hover { background-color: #357ae8; }
+    </style>
+</head>
+<body>
+    <h1>Bienvenue sur l'application OAuth2</h1>
+    <p>Cette application démontre l'authentification via OAuth2 / OpenID Connect.</p>
+
+    <div sec:authorize="isAuthenticated()">
+        <p>Vous êtes connecté.</p>
+        <a href="/profile" class="btn">Voir mon profil</a>
+        <a href="/logout" class="btn" style="background-color:#e53935;">Se déconnecter</a>
+    </div>
+
+    <div sec:authorize="isAnonymous()">
+        <a href="/oauth2/authorization/google" class="btn">
+            🔐 Se connecter avec Google
+        </a>
+    </div>
+</body>
+</html>

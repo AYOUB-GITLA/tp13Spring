@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Profil Utilisateur</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 80px auto; text-align: center; }
+        img { border-radius: 50%; border: 3px solid #4285F4; }
+        .card { background: #f5f5f5; padding: 30px; border-radius: 12px; margin-top: 20px; }
+        .btn { display: inline-block; padding: 10px 20px; margin-top: 20px;
+               background-color: #e53935; color: white; text-decoration: none;
+               border-radius: 6px; }
+        .btn:hover { background-color: #c62828; }
+    </style>
+</head>
+<body>
+    <h2>Profil Google</h2>
+    <div class="card">
+        <img th:src="${picture}" width="100" alt="Photo de profil"/>
+        <p><strong>Nom :</strong> <span th:text="${name}">Nom</span></p>
+        <p><strong>Email :</strong> <span th:text="${email}">Email</span></p>
+    </div>
+    <a href="/logout" class="btn">Se déconnecter</a>
+</body>
+</html>
